@@ -1,0 +1,76 @@
+/* Reset cơ bản */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+ul {
+  list-style: none; /* Xóa dấu chấm đầu dòng */
+}
+
+a {
+  text-decoration: none; /* Xóa gạch chân */
+  display: block;
+  padding: 14px 20px;
+  color: #fff;
+}
+
+/* --- MENU CẤP 1 (Nằm ngang) --- */
+.navbar {
+  background-color: #2c3e50;
+}
+
+.menu-cap-1 {
+  display: flex; /* Xếp các mục cấp 1 nằm ngang */
+}
+
+.menu-cap-1 > li {
+  position: relative; /* Làm mốc tọa độ cho menu cấp 2 */
+}
+
+.menu-cap-1 li:hover > a {
+  background-color: #1abc9c; /* Đổi màu khi rê chuột */
+}
+
+/* --- MENU CẤP 2 (Xổ xuống dưới) --- */
+.menu-cap-2 {
+  display: none; /* Mặc định ẩn */
+  position: absolute;
+  top: 100%; /* Nằm ngay dưới đáy của mục cấp 1 */
+  left: 0;
+  background-color: #34495e;
+  min-width: 100%;
+  z-index: 100;
+}
+
+.menu-cap-2 > li {
+  position: relative; /* Làm mốc tọa độ cho menu cấp 3 */
+  border-bottom: 1px solid #2c3e50;
+}
+
+/* Hiện menu cấp 2 khi rê chuột vào li cấp 1 */
+.menu-cap-1 > li:hover > .menu-cap-2 {
+  display: block;
+}
+
+/* --- MENU CẤP 3 (Bung sang bên phải) --- */
+.menu-cap-3 {
+  display: none; /* Mặc định ẩn */
+  position: absolute;
+  top: 0; /* Ngang bằng với đỉnh của mục cấp 2 */
+  left: 100%; /* Nằm sát mép phải của menu cấp 2 */
+  background-color: #3d566e;
+  min-width: 100%;
+  z-index: 200;
+}
+
+.menu-cap-3 > li {
+  border-bottom: 1px solid #2c3e50;
+}
+
+/* Hiện menu cấp 3 khi rê chuột vào li cấp 2 */
+.menu-cap-2 > li:hover > .menu-cap-3 {
+  display: block;
+}
